@@ -119,10 +119,13 @@ app.get('/admin', (req,res)=>{
       <td>
         <form method="post" action="/admin/winner">
           <input type="hidden" name="id" value="${id}">
-          <select name="winner" ${p.awarded?'disabled':''}>
-            <option value="">— בחר מנצחת —</option>
-            ${p.options.map(o=>\`<option \${p.adminWinner===o?'selected':''}>\${o}</option>\`).join('')}
-          </select>
+<select name="winner" ${p.awarded ? 'disabled' : ''}>
+  <option value="">— בחר מנצחת —</option>
+  ${ (p.options || []).map(o =>
+      '<option ' + (p.adminWinner === o ? 'selected' : '') + '>' + o + '</option>'
+    ).join('') }
+</select>
+
           <button ${p.awarded?'disabled':''}>קבע מנצחת וחלק נקודות</button>
         </form>
         <div style="font-size:12px;color:#666">דדליין: ${p.deadlineISO ? nowFmt(p.deadlineISO) : '—'}</div>
