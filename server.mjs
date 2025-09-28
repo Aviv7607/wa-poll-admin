@@ -107,7 +107,8 @@ app.get('/admin', (req,res)=>{
   const pollRows = Object.entries(polls).map(([id,p])=>`
     <tr>
       <td style="word-break:break-all"><code>${id}</code></td>
-      <td>${(p.options||[]).map((o,i)=>\`\${i+1}. \${o}\`).join('<br>')}</td>
+      <td>${(p.options || []).map((o,i) => (i+1) + '. ' + o).join('<br>')}</td>
+
       <td>
         <form method="post" action="/admin/deadline">
           <input type="hidden" name="id" value="${id}">
